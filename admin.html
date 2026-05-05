@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+    <style>
+        body { text-align: center; font-family: Arial; }
+        input { padding: 10px; margin: 5px; }
+        button { padding: 10px; background: purple; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>Admin Panel</h1>
+
+<h3>Add Product</h3>
+
+<input type="text" id="pname" placeholder="Product Name"><br>
+<input type="number" id="price" placeholder="Price"><br>
+<button onclick="addProduct()">Add</button>
+
+<p id="msg"></p>
+
+<script>
+function addProduct() {
+    let name = document.getElementById("pname").value;
+    let price = document.getElementById("price").value;
+
+    document.getElementById("msg").innerText =
+        "Added: " + name + " ₹" + price;
+}
+</script>
+
+<br><br>
+
+<a href="orders.html">
+    <button>View Orders</button>
+</a>
+
+</body>
+</html>

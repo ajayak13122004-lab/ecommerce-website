@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+
+    <style>
+        body { font-family: Arial; text-align:center; background:#f5f5f5; }
+
+        .box {
+            background:white;
+            padding:20px;
+            width:300px;
+            margin:50px auto;
+            border-radius:10px;
+            box-shadow:0 0 10px lightgray;
+        }
+
+        input, textarea {
+            width:90%;
+            padding:8px;
+            margin:5px;
+        }
+
+        button {
+            padding:10px;
+            background:green;
+            color:white;
+            border:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Checkout</h1>
+
+<div class="box">
+
+    <div id="productName"></div>
+
+    <form onsubmit="placeOrder(event)">
+        <input type="text" placeholder="Name" required><br>
+        <textarea placeholder="Address" required></textarea><br>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let display = document.getElementById("productName");
+
+if(cart.length === 0) {
+    display.innerText = "No item ❌";
+} else {
+    display.innerHTML = cart.map(item => `<p>${item}</p>`).join("");
+}
+
+function placeOrder(e) {
+    e.preventDefault();
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(cart.length === 0) {
+        alert("Cart is empty ❌");
+        return;
+    }
+
+    let order = {
+        items: cart,
+        date: new Date().toLocaleString()
+    };
+
+    localStorage.setItem("order", JSON.stringify(order));
+
+    localStorage.removeItem("cart");
+
+    alert("Order placed successfully ✅");
+
+    window.location.href = "orders.html";
+}
+</script>
+
+</body>
+</html>

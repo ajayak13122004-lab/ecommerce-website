@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <style>
+        body { font-family: Arial; text-align: center; background:#f5f5f5; }
+        .box {
+            background:white;
+            padding:20px;
+            width:300px;
+            margin:50px auto;
+            border-radius:10px;
+            box-shadow:0 0 10px lightgray;
+        }
+        input {
+            width:90%;
+            padding:8px;
+            margin:5px;
+        }
+        button {
+            padding:10px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>💳 Payment</h1>
+
+<div class="box">
+    <input type="text" placeholder="Card Number" required><br>
+    <input type="text" placeholder="Card Holder Name" required><br>
+    <input type="text" placeholder="Expiry (MM/YY)" required><br>
+    <input type="text" placeholder="CVV" required><br>
+
+    <button onclick="pay()">Pay Now</button>
+</div>
+
+<script>
+function pay() {
+    alert("Payment Successful ✅");
+    localStorage.removeItem("product");
+    window.location.href = "orders.html";
+}
+</script>
+
+</body>
+</html>

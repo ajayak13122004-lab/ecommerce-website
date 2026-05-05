@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <style>
+        body { text-align: center; font-family: Arial; }
+        .box { margin-top: 50px; }
+        button {
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Your Cart</h1>
+
+<div class="box">
+    <p id="item"></p>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+document.getElementById("item").innerText = localStorage.getItem("product");
+
+function checkout() {
+    window.location.href = "checkout.html";
+}
+</script>
+
+</body>
+</html>

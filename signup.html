@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <style>
+        body { font-family: Arial; text-align:center; background:#f5f5f5; }
+        .box {
+            background:white;
+            padding:20px;
+            width:300px;
+            margin:50px auto;
+            border-radius:10px;
+            box-shadow:0 0 10px lightgray;
+        }
+        input { width:90%; padding:8px; margin:5px; }
+        button { padding:10px; background:green; color:white; border:none; }
+    </style>
+</head>
+
+<body>
+
+<h1>📝 Sign Up</h1>
+
+<div class="box">
+    <input type="text" id="newUser" placeholder="Username"><br>
+    <input type="password" id="newPass" placeholder="Password"><br>
+
+    <button onclick="signup()">Create Account</button>
+</div>
+
+<script>
+function signup() {
+    let u = document.getElementById("newUser").value;
+    let p = document.getElementById("newPass").value;
+
+    localStorage.setItem("user", u);
+    localStorage.setItem("pass", p);
+
+    alert("Account created ✅");
+    window.location.href = "signin.html";
+}
+</script>
+
+</body>
+</html>
